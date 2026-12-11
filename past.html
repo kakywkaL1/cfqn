@@ -278,8 +278,6 @@
 
   /* ===== Убираем подвал и анимацию перехода ===== */
   footer { display: none !important; }
-  .scroll-stage, .page-shadow, .skip-hint { display: none !important; }
-  .page-content { opacity: 1 !important; transform: none !important; transition: none !important; }
 
   /* ===== Адаптив ===== */
   @media (max-width: 600px) {
@@ -297,9 +295,235 @@
       transform: rotate(var(--stamp-angle, -2deg)) !important;
     }
   }
+  /* ===== Свиток: возвращаем анимацию ===== */
+  .scroll-stage {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-half {
+    position: fixed;
+    left: 0; right: 0;
+    height: 50vh;
+    z-index: 50;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,.18), transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(120,100,70,.06), transparent 50%),
+      repeating-linear-gradient(0deg, rgba(150,130,90,.04) 0 2px, transparent 2px 26px),
+      linear-gradient(180deg, #f2ead8, #e8dcc2 60%, #dccdab);
+    box-shadow: 0 0 40px rgba(60,45,25,.25);
+    transition: transform .7s cubic-bezier(.22,.61,.36,1);
+    will-change: transform;
+  }
+  .scroll-half.top    { top: 0;    transform: translateY(0); }
+  .scroll-half.bottom { bottom: 0; transform: translateY(0); }
+
+  .scroll-stage.open .scroll-half.top    { transform: translateY(-94%); }
+  .scroll-stage.open .scroll-half.bottom { transform: translateY(94%); }
+
+  /* Скрутка */
+  .scroll-curl {
+    position: absolute;
+    left: 0; right: 0;
+    height: 56px;
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 8px rgba(60,45,25,.28)) blur(.3px);
+    transform-origin: center;
+    transition: transform .7s cubic-bezier(.22,.61,.36,1);
+  }
+  .scroll-half.top    .scroll-curl { bottom: 0; }
+  .scroll-half.bottom .scroll-curl { top: 0; transform: scaleY(-1); }
+
+  .scroll-stage.open .scroll-half.top    .scroll-curl {
+    transform: scale(1.02, 1.2) translateY(-4px);
+  }
+  .scroll-stage.open .scroll-half.bottom .scroll-curl {
+    transform: scale(1.02, -1.2) translateY(-4px);
+  }
+
+  .scroll-curl .layer {
+    position: absolute;
+    left: 0; right: 0;
+    will-change: transform;
+  }
+  .scroll-curl .layer.back,
+  .scroll-curl .layer.mid,
+  .scroll-curl .layer.front {
+    -webkit-mask-image: linear-gradient(90deg,
+      transparent 0%,
+      rgba(0,0,0,.15) 2%,
+      rgba(0,0,0,.5) 5%,
+      rgba(0,0,0,.85) 8%,
+      #000 12%,
+      #000 88%,
+      rgba(0,0,0,.85) 92%,
+      rgba(0,0,0,.5) 95%,
+      rgba(0,0,0,.15) 98%,
+      transparent 100%);
+            mask-image: linear-gradient(90deg,
+      transparent 0%,
+      rgba(0,0,0,.15) 2%,
+      rgba(0,0,0,.5) 5%,
+      rgba(0,0,0,.85) 8%,
+      #000 12%,
+      #000 88%,
+      rgba(0,0,0,.85) 92%,
+      rgba(0,0,0,.5) 95%,
+      rgba(0,0,0,.15) 98%,
+      transparent 100%);
+  }
+  .scroll-curl .wavy {
+    position: absolute;
+    inset: 0;
+    filter: url(#wavyPaper);
+  }
+
+  .scroll-curl .layer.back {
+    top: 8px;
+    height: 44px;
+    border-radius: 50% / 10px;
+    background: linear-gradient(180deg, #c4b48e 0%, #a89468 60%, #8a7650 100%);
+    box-shadow:
+      inset 0 4px 6px rgba(60,45,25,.3),
+      0 6px 12px rgba(60,45,25,.2),
+      0 14px 24px rgba(60,45,25,.12);
+    transform: translateY(2px) scaleX(1.005);
+  }
+  .scroll-curl .layer.mid {
+    top: 2px;
+    height: 44px;
+    border-radius: 50% / 10px;
+    background:
+      linear-gradient(90deg,
+        rgba(60,45,25,.08) 0%,
+        transparent 16%,
+        transparent 84%,
+        rgba(60,45,25,.08) 100%),
+      linear-gradient(180deg,
+        #f6efdd 0%, #f2e9d3 8%, #ece0c4 18%, #e5d7b6 28%,
+        #dccdaa 38%, #d2c19a 48%, #c8b58c 58%, #bfab80 68%,
+        #c6b389 78%, #d2c19a 88%, #e0d2b0 96%, #e8dcc2 100%);
+    box-shadow:
+      inset 0 4px 6px rgba(255,255,255,.35),
+      inset 0 -4px 8px rgba(60,45,25,.15),
+      0 2px 6px rgba(60,45,25,.12);
+  }
+  .scroll-curl .layer.front {
+    top: 0;
+    height: 38px;
+    border-radius: 50% / 8px;
+    background:
+      linear-gradient(180deg,
+        rgba(255,255,255,.0) 0%,
+        rgba(255,255,255,.35) 22%,
+        rgba(255,255,255,.0) 45%),
+      repeating-linear-gradient(90deg,
+        rgba(150,130,90,.04) 0 1px,
+        rgba(150,130,90,.01) 1px 3px,
+        transparent 3px 8px),
+      linear-gradient(180deg, #f8f1e0, #ece0c4 60%, #dccdaa);
+    box-shadow: inset 0 -2px 4px rgba(60,45,25,.08);
+    opacity: .95;
+  }
+  .scroll-curl .layer.depth {
+    top: 40px;
+    height: 14px;
+    border-radius: 0;
+    background: linear-gradient(180deg, rgba(60,45,25,.22), rgba(60,45,25,0));
+    transform: none;
+  }
+
+  /* Тень на контент от створок */
+  .page-shadow {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(60,45,25,.3), transparent 30%),
+      linear-gradient(0deg, rgba(60,45,25,.3), transparent 30%);
+    opacity: 1;
+    transition: opacity .55s ease-out .1s;
+  }
+  .scroll-stage.open ~ .page-shadow { opacity: 0; }
+
+  /* Контент появляется после раскрытия */
+  .page-content {
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .4s ease-out .3s, transform .4s ease-out .3s;
+  }
+  .scroll-stage.open ~ .page-content {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Подсказка «скип» */
+  .skip-hint {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    font-size: .8rem;
+    color: #6b5a3d;
+    background: rgba(250,245,232,.92);
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid #b8a680;
+    transition: opacity .4s;
+  }
+  .scroll-stage.open ~ .skip-hint { opacity: 0; pointer-events: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-half { transition: none !important; }
+    .scroll-stage.open .scroll-half.top    { transform: translateY(-94%); }
+    .scroll-stage.open .scroll-half.bottom { transform: translateY(94%); }
+    .scroll-curl { transition: none !important; }
+    .page-shadow { display: none !important; }
+    .page-content { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body data-section="past">
+  <!-- SVG-фильтр для волнистости скрутки -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wavyPaper" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.08" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- Свиток-занавес -->
+<div class="scroll-stage" id="scrollStage">
+  <div class="scroll-half top">
+    <div class="scroll-curl">
+      <div class="layer back"></div>
+      <div class="wavy">
+        <div class="layer mid"></div>
+        <div class="layer front"></div>
+      </div>
+      <div class="layer depth"></div>
+    </div>
+  </div>
+  <div class="scroll-half bottom">
+    <div class="scroll-curl">
+      <div class="layer back"></div>
+      <div class="wavy">
+        <div class="layer mid"></div>
+        <div class="layer front"></div>
+      </div>
+      <div class="layer depth"></div>
+    </div>
+  </div>
+</div>
+<div class="page-shadow"></div>
+<p class="skip-hint" id="skipHint">Клик — открыть свиток</p>
 
 <!-- SVG-фильтр «потёртость» для печатей -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -398,11 +622,11 @@
       { tag: "X–XII вв.", title: "Школы при монастырях", text: "«Мастера грамоты» - дьячки и мирские люди - обучали детей за плату." }
     ],
     monastery: [
-      { tag: "Ок. 1128", title: "Спасо-Преображенский монастырь", text: "При монастыре работали скриптории - мастерские по переписыванию книг." },
-      { tag: "Ок. 1128", title: "Спасо-Преображенский монастырь", text: "Евфросиния основала женский и мужской монастыри в Полоцке." },
-      { tag: "Ок. 1128", title: "Спасо-Преображенский монастырь", text: "В монастырях действовали иконописные и ювелирные мастерские." },
-      { tag: "Ок. 1128", title: "Спасо-Преображенский монастырь", text: "Евфросиния вела Полоцкую летопись и собирала библиотеку Софийского собора." },
-      { tag: "Ок. 1128", title: "Спасо-Преображенский монастырь", text: "При монастыре была школа, где учились сёстры и племянницы Евфросинии." }
+      { tag: "~1128", title: "Спасо-Преображенский монастырь", text: "При монастыре работали скриптории - мастерские по переписыванию книг." },
+      { tag: "~1128", title: "Спасо-Преображенский монастырь", text: "Евфросиния основала женский и мужской монастыри в Полоцке." },
+      { tag: "~1128", title: "Спасо-Преображенский монастырь", text: "В монастырях действовали иконописные и ювелирные мастерские." },
+      { tag: "~1128", title: "Спасо-Преображенский монастырь", text: "Евфросиния вела Полоцкую летопись и собирала библиотеку Софийского собора." },
+      { tag: "~1128", title: "Спасо-Преображенский монастырь", text: "При монастыре была школа, где учились сёстры и племянницы Евфросинии." }
     ],
     kirill: [
       { tag: "XII век", title: "Кирилл Туровский", text: "До нас дошло около 70 его произведений: слова, поучения, молитвы, каноны." },
@@ -500,13 +724,6 @@
     visibleStamps = Math.max(0, visibleStamps - 1);
     updateCounter();
   }
-
-  // ===== Счётчик =====
-  function updateCounter() {
-    counter.textContent = `Показано ${usedFacts.size} из ${totalFacts} фактов`;
-    btnShowAll.disabled = usedFacts.size >= totalFacts;
-  }
-
   // ===== Обработчики =====
   area.addEventListener('click', (e) => {
     const trigger = e.target.closest('.stamp-trigger');
@@ -519,19 +736,23 @@
       removeStamp(remove.closest('.stamp-slot'));
     }
   });
+  // ===== Свиток =====
+  const stage = document.getElementById('scrollStage');
+  const skipHint = document.getElementById('skipHint');
 
-  // ===== Показать все печати =====
-  btnShowAll.addEventListener('click', () => {
-    document.querySelectorAll('.stamp-slot').forEach(slot => {
-      const stamp = slot.querySelector('.stamp');
-      if (!stamp.classList.contains('is-visible')) {
-        placeStamp(slot);
-      }
-    });
+  function openCurtain() {
+    if (!stage) return;
+    stage.classList.add('open');
+    if (skipHint) skipHint.style.opacity = '0';
+  }
+
+  window.addEventListener('load', () => {
+    setTimeout(openCurtain, 150);
   });
 
-  // ===== Инициализация счётчика =====
-  updateCounter();
+  document.addEventListener('click', () => {
+    if (stage && !stage.classList.contains('open')) openCurtain();
+  }, { once: true });
 </script>
 
 </body>
