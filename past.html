@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Прошлое · Образование Беларуси</title>
 <link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  /* ===== Старая бумага: фон страницы ===== */
+  /* ===== Старая бумага ===== */
   html, body { height: 100%; }
   body[data-section="past"] {
     background-color: #efe6d2;
@@ -21,8 +24,8 @@
     background-attachment: fixed;
     color: #3a2f1f;
     min-height: 100vh;
+    font-family: "Old Standard TT", Georgia, "Times New Roman", serif;
   }
-
   body[data-section="past"]::before {
     content: "";
     position: fixed;
@@ -33,7 +36,6 @@
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='5'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/></svg>");
     mix-blend-mode: multiply;
   }
-
   header, main { position: relative; z-index: 1; }
 
   /* ===== Заголовок ===== */
@@ -47,8 +49,8 @@
   header h1 { font-size: 2.2rem; margin-bottom: 10px; color: #4a3a22; }
   header p { max-width: 680px; margin: 0 auto; color: #6b5a3d; opacity: 1; }
 
-  /* ===== Заголовки секций ===== */
-  section { padding: 40px 0; }
+  /* ===== Секции ===== */
+  section { padding: 32px 0; }
   section h2 {
     color: #4a3a22;
     font-size: 1.6rem;
@@ -56,10 +58,9 @@
     display: block;
   }
   section h2::before { display: none !important; content: none !important; }
-
   .lead { color: #6b5a3d; margin-bottom: 24px; max-width: 800px; }
 
-  /* ===== Текстовые блоки (доп. информация) ===== */
+  /* ===== Текстовые блоки ===== */
   .info-block {
     max-width: 820px;
     margin: 0 auto 28px;
@@ -70,67 +71,245 @@
   .info-block p:last-child { margin-bottom: 0; }
   .info-block strong { color: #3a2f1f; }
 
-  /* ===== Карточки ===== */
-  .card {
-    background: rgba(255,250,238,.75);
-    border: 1px solid rgba(150,130,90,.35);
-    border-radius: 10px;
-    padding: 22px;
-    box-shadow:
-      0 2px 4px rgba(60,45,25,.08),
-      0 8px 18px rgba(60,45,25,.06);
-    transition: transform .2s, box-shadow .2s;
+  /* ===== Место под печать ===== */
+  .stamp-area {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    margin-top: 16px;
+    padding: 16px 0 8px;
   }
-  .card:hover {
-    transform: translateY(-3px);
-    box-shadow:
-      0 4px 8px rgba(60,45,25,.12),
-      0 14px 26px rgba(60,45,25,.10);
-  }
-  .card h3 { color: #4a3a22; }
-  .card p { color: #5a4a32; }
-  .card .tag {
-    color: #6b5a3d;
-    background: rgba(200,180,140,.35);
+  .stamp-slot {
+    position: relative;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
   }
 
-  /* ===== Кнопки фактов ===== */
-  .fact-btn {
-    border: 1px dashed #b8a680;
-    color: #6b5a3d;
+  /* Кнопка «Поставить печать» */
+  .stamp-trigger {
     background: transparent;
-    margin-top: 12px;
+    border: 1px dashed rgba(110,80,45,.5);
+    color: #6b5a3d;
+    font-family: inherit;
+    font-size: .95rem;
+    padding: 12px 22px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: .2s;
+    position: relative;
+    z-index: 2;
   }
-  .fact-btn:hover { background: rgba(200,180,140,.25); }
-  .fact-popup {
-    background: rgba(255,250,238,.9);
-    border-left: 3px solid #b8a680;
-    color: #5a4a32;
+  .stamp-trigger:hover {
+    background: rgba(200,180,140,.2);
+    border-color: rgba(110,80,45,.8);
   }
 
-  /* ===== Убираем подвал ===== */
+  /* ===== Сама печать ===== */
+  .stamp {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 22px;
+    color: #7a1f2b;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(1.15) rotate(var(--stamp-angle, -2deg));
+    transition: opacity .25s ease-out, transform .35s cubic-bezier(.22,.61,.36,1);
+    filter: url(#stampWear);
+  }
+  .stamp.is-visible {
+    opacity: 1;
+    transform: scale(1) rotate(var(--stamp-angle, -2deg));
+    pointer-events: auto;
+  }
+
+  /* Двойная бордовая рамка */
+  .stamp::before,
+  .stamp::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 2px solid rgba(122,31,43,.75);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .stamp::after {
+    inset: 12px;
+    border-width: 1px;
+    border-color: rgba(122,31,43,.45);
+  }
+
+  .stamp .stamp-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .stamp .tag {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #7a1f2b;
+    border: 1px solid rgba(122,31,43,.5);
+    padding: 1px 8px;
+    border-radius: 2px;
+    margin-bottom: 6px;
+  }
+  .stamp h3 {
+    font-size: 1.02rem;
+    margin-bottom: 6px;
+    color: #7a1f2b;
+    font-weight: 700;
+  }
+  .stamp p {
+    color: #7a1f2b;
+    font-size: .9rem;
+    line-height: 1.5;
+    opacity: .92;
+  }
+
+  /* «Удар» печати */
+  .stamp.is-stamping {
+    animation: stampPress .38s cubic-bezier(.22,.61,.36,1);
+  }
+  @keyframes stampPress {
+    0%   { opacity: 0; transform: scale(1.4) rotate(calc(var(--stamp-angle) - 3deg)); }
+    55%  { opacity: 1; transform: scale(.94) rotate(calc(var(--stamp-angle) + 1deg)); }
+    75%  { transform: scale(1.03) rotate(calc(var(--stamp-angle) - 0.5deg)); }
+    100% { opacity: 1; transform: scale(1) rotate(var(--stamp-angle)); }
+  }
+
+  /* Кнопка «Убрать печать» */
+  .stamp-remove {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    z-index: 3;
+    background: transparent;
+    border: none;
+    color: rgba(122,31,43,.6);
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 4px 6px;
+    line-height: 1;
+    transition: .2s;
+  }
+  .stamp-remove:hover { color: #7a1f2b; }
+
+  /* ===== Панель управления ===== */
+  .stamp-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin: 8px 0 24px;
+  }
+  .stamp-counter {
+    color: #6b5a3d;
+    font-size: .9rem;
+    font-style: italic;
+  }
+  .btn-show-all {
+    background: transparent;
+    border: 1px solid rgba(110,80,45,.5);
+    color: #6b5a3d;
+    font-family: inherit;
+    font-size: .9rem;
+    padding: 8px 16px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .btn-show-all:hover {
+    background: rgba(200,180,140,.2);
+    border-color: rgba(110,80,45,.8);
+  }
+  .btn-show-all:disabled {
+    opacity: .4;
+    cursor: default;
+  }
+
+  /* ===== Источники ===== */
+  .sources-section {
+    max-width: 820px;
+    margin: 48px auto 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(150,130,90,.3);
+  }
+  .sources-section h2 { font-size: 1.2rem; color: #4a3a22; margin-bottom: 16px; }
+  .sources-list { list-style: none; padding: 0; margin: 0 0 16px; }
+  .sources-list li {
+    margin-bottom: 14px;
+    padding-left: 16px;
+    border-left: 2px solid rgba(184,166,128,.5);
+    color: #4a3a22;
+    font-size: .92rem;
+    line-height: 1.6;
+  }
+  .sources-list li strong { display: block; margin-bottom: 2px; color: #3a2f1f; }
+  .source-note { display: block; margin-top: 2px; color: #6b5a3d; font-size: .85rem; }
+  .sources-disclaimer { color: #8a7650; font-size: .8rem; font-style: italic; }
+
+  /* ===== Кнопка «На главную» ===== */
+  .back-link {
+    display: inline-block;
+    color: #6b5a3d;
+    font-style: italic;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(120,90,50,.5);
+    padding-bottom: 2px;
+    margin-top: 16px;
+    font-size: .95rem;
+  }
+  .back-link:hover { color: #4a3a22; border-bottom-color: #4a3a22; }
+
+  /* ===== Убираем подвал и анимацию перехода ===== */
   footer { display: none !important; }
-
-  /* ===== Убираем анимацию перехода ===== */
   .scroll-stage, .page-shadow, .skip-hint { display: none !important; }
-  .page-content {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
-  .back-link { color: #6b5a3d; }
-  .back-link:hover { color: #4a3a22; }
+  .page-content { opacity: 1 !important; transform: none !important; transition: none !important; }
 
   /* ===== Адаптив ===== */
   @media (max-width: 600px) {
     header { padding: 44px 0 16px; }
     header h1 { font-size: 1.6rem; }
-    section { padding: 28px 0; }
+    section { padding: 24px 0; }
+    .stamp-area { gap: 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stamp, .stamp.is-visible, .stamp.is-stamping {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: rotate(var(--stamp-angle, -2deg)) !important;
+    }
   }
 </style>
 </head>
 <body data-section="past">
+
+<!-- SVG-фильтр «потёртость» для печатей -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="stampWear" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
 
 <header class="page-hero">
   <div class="container">
@@ -142,8 +321,9 @@
 <main class="container page-content">
   <a class="back-link" href="index.html">← На главную</a>
 
-  <!-- ===== Секция 1: Школы ===== -->
+  <!-- ===== Секция 1 ===== -->
   <section>
+    <h2>Где и чему учили</h2>
     <div class="info-block">
       <p>Первые школы на белорусских землях открывались <strong>при княжеских дворах, церковных приходах и монастырях</strong> в крупных городах — Полоцке, Турове, Новогрудке. В Полоцке около 1000 года была основана епископская кафедра, а при Софийском соборе (построен в середине XI века) существовала школа и была заложена основа первой на территории Беларуси библиотеки.</p>
       <p>Помимо церковнославянского, греческого и латинского языков, в школах изучали <strong>риторику, диалектику и грамматику</strong> — элементы «свободных наук». Обучение часто велось индивидуально: учитель занимался с одним учеником, а «мастера грамоты» — дьячки и мирские люди — обучали детей за плату.</p>
@@ -151,48 +331,36 @@
     </div>
   </section>
 
-  <!-- ===== Секция 2: Евфросиния Полоцкая ===== -->
+  <!-- ===== Секция 2 ===== -->
   <section>
     <h2>Евфросиния Полоцкая: больше, чем школа</h2>
-
     <div class="info-block">
       <p>Основанные Евфросинией монастыри стали <strong>центром просвещения Полоцкого княжества</strong>. При них работали библиотеки, иконописные и ювелирные мастерские, скриптории. В школах преподавали чтение, письмо, греческий и латинский языки, нотную грамоту и церковные песнопения.</p>
       <p>Но программа была шире обычной: ученики получали знания по <strong>природоведению, риторике и медицине</strong>, большое внимание уделялось истории — они должны были знать родословную династии Рагвалодовичей и значимые события прошлого Полоцкой земли. Учиться могли даже дети простых горожан.</p>
       <p>Вокруг Евфросинии сложился <strong>первый в истории белорусский кружок женщин-просветительниц</strong>: в монастырской школе знания получали её родная сестра Гордислава (в монашестве Евдокия), двоюродная сестра Звенислава (Евпраксия), племянницы Кириана и Ольга.</p>
     </div>
-
-    <div class="grid" style="margin-top: 24px;">
-      <div class="card">
-        <span class="tag">XII век</span>
-        <h3>Школы при монастырях</h3>
-        <p>Чтение, письмо, греческий и латынь, нотная грамота, церковные песнопения. Плюс природоведение, риторика, медицина и история.</p>
-        <button class="fact-btn" data-facts='["В школах Евфросинии учились не только знатные, но и дети простых горожан.", "При монастырях работали скриптории — мастерские по переписыванию книг.", "Евфросиния сама преподавала воспитанницам «вежество» — народную педагогику."]'>Узнать факт</button>
-      </div>
-      <div class="card">
-        <span class="tag">Ок. 1128</span>
-        <h3>Спасо-Преображенский монастырь</h3>
-        <p>Основан Евфросинией. При нём — школа, библиотека, иконописная мастерская. Стал центром просвещения в Полоцком княжестве.</p>
-        <button class="fact-btn" data-facts='["Евфросиния основала женский и мужской монастыри в Полоцке.", "В монастырях действовали мастерские по переписыванию книг и иконописные мастерские.", "Евфросиния вела Полоцкую летопись и собирала библиотеку Софийского собора."]'>Узнать факт</button>
-      </div>
-      <div class="card">
-        <span class="tag">XII век</span>
-        <h3>Кирилл Туровский</h3>
-        <p>«Златоуст» древней Руси. Его произведения переписывались и читались далеко за пределами Турова — в Болгарии, Сербии, на Руси.</p>
-        <button class="fact-btn" data-facts='["Кирилл Туровский был первым известным на Руси столпником — затворником, жившим в монастырской башне.", "До нас дошло около 70 его произведений: слова, поучения, молитвы, каноны.", "В 1569 году Иван Фёдоров напечатал произведения Кирилла Туровского в Заблудове."]'>Узнать факт</button>
-      </div>
-    </div>
   </section>
 
-  <!-- ===== Секция 3: Кирилл Туровский ===== -->
+  <!-- ===== Секция 3 ===== -->
   <section>
     <h2>Кирилл Туровский: слово, которое читали столетиями</h2>
-
     <div class="info-block">
       <p>Кирилл Туровский получил хорошее домашнее образование, а затем учился у <strong>греческих наставников</strong>, служивших при дворе туровского князя. Он глубоко знал классическую и византийскую риторику и поэтику. Современники называли его «Златоустом, паче всех воссиявшим нам на Руси».</p>
       <p>Литературное наследие Кирилла составляет <strong>золотой фонд древнерусской литературы</strong>. Его «слова», «поучения», «сказания», «молитвы» и «притчи» распространялись по всем восточно- и южнославянским землям, встречаясь в сербских и болгарских списках. Произведения переписывались вплоть до XIX века и включались в сборники «Златоуст» и «Торжественник» рядом с классическими образцами античной ораторской прозы.</p>
       <p>В 1569 году в белорусском местечке Заблудов <strong>Иван Фёдоров и Пётр Тимофеев Мстиславец</strong> впервые напечатали произведения Кирилла Туровского, поместив «Слово на Вознесение» в «Евангелие учительное».</p>
     </div>
   </section>
+
+  <!-- ===== Интерактивные печати ===== -->
+  <section>
+    <h2>Поставь печать эпохи</h2>
+    <p class="lead">Нажми на кнопку — и на странице появится печать с интересным фактом. Каждый раз факт новый, а печать ложится под случайным углом.</p>
+
+    <div class="stamp-area" id="stampArea">
+      <!-- Слоты генерируются скриптом -->
+    </div>
+  </section>
+
   <!-- ===== Источники ===== -->
   <section class="sources-section">
     <h2>Источники и материалы</h2>
@@ -203,85 +371,167 @@
       </li>
       <li>
         <strong>Национальная библиотека Беларуси.</strong> Туровское Евангелие XI века — древнейший памятник книжной культуры на территории Беларуси.
-        <span class="source-note">Найдено в 1865 году в Турове; хранится в Библиотеке Академии наук Литвы им. Врублевских. Свидетельствует о высоком уровне книжности в Турове.</span>
+        <span class="source-note">Найдено в 1865 году в Турове; хранится в Библиотеке Академии наук Литвы им. Врублевских.</span>
       </li>
       <li>
         <strong>Репозиторий БарГУ.</strong> Материалы о Евфросинии Полоцкой как одной из самых образованных женщин Европы XII века.
-        <span class="source-note">Сведения о переписывании книг, Полоцкой летописи, переводах с греческого и латинского, школе при монастыре.</span>
+        <span class="source-note">Сведения о переписывании книг, Полоцкой летописи, переводах с греческого и латинского.</span>
       </li>
       <li>
         <strong>Центральная научная библиотека НАН Беларуси.</strong> День памяти преподобной Евфросинии Полоцкой.
-        <span class="source-note">Сведения о школе по обучению монахинь переписыванию книг при Спасском монастыре и об основах женского образования.</span>
+        <span class="source-note">Сведения о школе по обучению монахинь переписыванию книг при Спасском монастыре.</span>
       </li>
     </ul>
+    <p class="sources-disclaimer">Материалы использованы в учебном проекте для ознакомительных целей.</p>
   </section>
-</main>
-<style>
-  /* ===== Источники ===== */
-.sources-section {
-  max-width: 820px;
-  margin: 48px auto 32px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(150,130,90,.3);
-}
-.sources-section h2 {
-  font-size: 1.2rem;
-  color: #4a3a22;
-  margin-bottom: 16px;
-}
-.sources-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 16px;
-}
-.sources-list li {
-  margin-bottom: 14px;
-  padding-left: 16px;
-  border-left: 2px solid rgba(184,166,128,.5);
-  color: #4a3a22;
-  font-size: .92rem;
-  line-height: 1.6;
-}
-.sources-list li strong {
-  display: block;
-  margin-bottom: 2px;
-  color: #3a2f1f;
-}
-.source-note {
-  display: block;
-  margin-top: 2px;
-  color: #6b5a3d;
-  font-size: .85rem;
-}
-.sources-disclaimer {
-  color: #8a7650;
-  font-size: .8rem;
-  font-style: italic;
-}
-</style>
-<script>
-  document.querySelectorAll('.fact-btn').forEach(btn => {
-    let facts = [];
-    try { facts = JSON.parse(btn.dataset.facts); } catch (e) { facts = []; }
-    let index = 0;
 
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const card = btn.closest('.card');
-      let box = card.querySelector('.fact-popup');
-      if (!box) {
-        box = document.createElement('div');
-        box.className = 'fact-popup';
-        card.appendChild(box);
+</main>
+
+<script>
+  // ===== Данные: факты по эпохам =====
+  const FACTS = {
+    schools: [
+      { tag: "X–XII вв.", title: "Школы при монастырях", text: "В школах Евфросинии учились не только знатные, но и дети простых горожан." },
+      { tag: "X–XII вв.", title: "Школы при монастырях", text: "Евфросиния сама преподавала воспитанницам «вежество» - народную педагогику." },
+      { tag: "X–XII вв.", title: "Школы при монастырях", text: "Обучение часто велось индивидуально: учитель занимался с одним учеником." },
+      { tag: "X–XII вв.", title: "Школы при монастырях", text: "Кроме письма и чтения, изучали пение и основы богословия." },
+      { tag: "X–XII вв.", title: "Школы при монастырях", text: "«Мастера грамоты» - дьячки и мирские люди - обучали детей за плату." }
+    ],
+    monastery: [
+      { tag: "Ок. 1128", title: "Спасо-Преображенский монастырь", text: "При монастыре работали скриптории - мастерские по переписыванию книг." },
+      { tag: "Ок. 1128", title: "Спасо-Преображенский монастырь", text: "Евфросиния основала женский и мужской монастыри в Полоцке." },
+      { tag: "Ок. 1128", title: "Спасо-Преображенский монастырь", text: "В монастырях действовали иконописные и ювелирные мастерские." },
+      { tag: "Ок. 1128", title: "Спасо-Преображенский монастырь", text: "Евфросиния вела Полоцкую летопись и собирала библиотеку Софийского собора." },
+      { tag: "Ок. 1128", title: "Спасо-Преображенский монастырь", text: "При монастыре была школа, где учились сёстры и племянницы Евфросинии." }
+    ],
+    kirill: [
+      { tag: "XII век", title: "Кирилл Туровский", text: "До нас дошло около 70 его произведений: слова, поучения, молитвы, каноны." },
+      { tag: "XII век", title: "Кирилл Туровский", text: "Кирилл Туровский был первым известным на Руси столпником - затворником, жившим в монастырской башне." },
+      { tag: "XII век", title: "Кирилл Туровский", text: "В 1569 году Иван Фёдоров напечатал произведения Кирилла Туровского в Заблудове." },
+      { tag: "XII век", title: "Кирилл Туровский", text: "Современники называли его «Златоустом, паче всех воссиявшим нам на Руси»." },
+      { tag: "XII век", title: "Кирилл Туровский", text: "Его произведения переписывались вплоть до XIX века." },
+      { tag: "XII век", title: "Кирилл Туровский", text: "«Слово на Вознесение» вошло в «Евангелие учительное», напечатанное в Заблудове." }
+    ]
+  };
+
+  // ===== Состояние =====
+  const usedFacts = new Set();   // ключи уже показанных фактов
+  let visibleStamps = 0;         // сколько печатей сейчас видно
+  const totalFacts = Object.values(FACTS).reduce((s, arr) => s + arr.length, 0);
+
+  const area = document.getElementById('stampArea');
+  const counter = document.getElementById('stampCounter');
+  const btnShowAll = document.getElementById('btnShowAll');
+
+  // ===== Создание слотов =====
+  const categories = Object.keys(FACTS); // ['schools', 'monastery', 'kirill']
+  categories.forEach((cat, i) => {
+    const slot = document.createElement('div');
+    slot.className = 'stamp-slot';
+    slot.dataset.category = cat;
+    slot.innerHTML = `
+      <button class="stamp-trigger" data-target="stamp-${i}">Поставить печать</button>
+      <div class="stamp" id="stamp-${i}">
+        <button class="stamp-remove" aria-label="Убрать печать">×</button>
+        <div class="stamp-inner">
+          <span class="tag"></span>
+          <h3></h3>
+          <p></p>
+        </div>
+      </div>
+    `;
+    area.appendChild(slot);
+  });
+
+  // ===== Выбор случайного факта (без повторов) =====
+  function pickFact(category) {
+    const pool = FACTS[category];
+    // Кандидаты: те, что ещё не использованы
+    let candidates = pool.filter(f => !usedFacts.has(factKey(f)));
+    // Если все использованы — сбрасываем только для этой категории
+    if (candidates.length === 0) {
+      pool.forEach(f => usedFacts.delete(factKey(f)));
+      candidates = pool;
+    }
+    return candidates[Math.floor(Math.random() * candidates.length)];
+  }
+
+  function factKey(f) {
+    return f.title + '|' + f.text;
+  }
+
+  // ===== Случайный угол =====
+  function randomAngle() {
+    return (Math.random() * 8 - 4).toFixed(2) + 'deg'; // -4°…+4°
+  }
+
+  // ===== Постановка печати =====
+  function placeStamp(slot) {
+    const stamp = slot.querySelector('.stamp');
+    const trigger = slot.querySelector('.stamp-trigger');
+    const category = slot.dataset.category;
+
+    const fact = pickFact(category);
+    usedFacts.add(factKey(fact));
+
+    // Заполняем содержимое
+    stamp.querySelector('.tag').textContent = fact.tag;
+    stamp.querySelector('h3').textContent = fact.title;
+    stamp.querySelector('p').textContent = fact.text;
+
+    // Случайный угол
+    stamp.style.setProperty('--stamp-angle', randomAngle());
+
+    // Показываем с анимацией
+    stamp.classList.add('is-visible', 'is-stamping');
+    setTimeout(() => stamp.classList.remove('is-stamping'), 400);
+
+    trigger.style.display = 'none';
+    visibleStamps++;
+    updateCounter();
+  }
+
+  // ===== Удаление печати =====
+  function removeStamp(slot) {
+    const stamp = slot.querySelector('.stamp');
+    const trigger = slot.querySelector('.stamp-trigger');
+    stamp.classList.remove('is-visible', 'is-stamping');
+    trigger.style.display = '';
+    visibleStamps = Math.max(0, visibleStamps - 1);
+    updateCounter();
+  }
+
+  // ===== Счётчик =====
+  function updateCounter() {
+    counter.textContent = `Показано ${usedFacts.size} из ${totalFacts} фактов`;
+    btnShowAll.disabled = usedFacts.size >= totalFacts;
+  }
+
+  // ===== Обработчики =====
+  area.addEventListener('click', (e) => {
+    const trigger = e.target.closest('.stamp-trigger');
+    if (trigger) {
+      placeStamp(trigger.closest('.stamp-slot'));
+      return;
+    }
+    const remove = e.target.closest('.stamp-remove');
+    if (remove) {
+      removeStamp(remove.closest('.stamp-slot'));
+    }
+  });
+
+  // ===== Показать все печати =====
+  btnShowAll.addEventListener('click', () => {
+    document.querySelectorAll('.stamp-slot').forEach(slot => {
+      const stamp = slot.querySelector('.stamp');
+      if (!stamp.classList.contains('is-visible')) {
+        placeStamp(slot);
       }
-      box.textContent = facts[index];
-      box.style.animation = 'none';
-      box.offsetHeight;
-      box.style.animation = '';
-      index = (index + 1) % facts.length;
     });
   });
+
+  // ===== Инициализация счётчика =====
+  updateCounter();
 </script>
 
 </body>
