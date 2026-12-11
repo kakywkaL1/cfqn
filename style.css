@@ -461,3 +461,34 @@ body[data-section="future"] .fact-btn:hover { background: #1b3a2a; }
   .mini-timeline { justify-content: center; }
   .mini-timeline::before { display: none; }
 }
+/* ===== Занавес перехода между страницами ===== */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+.page-transition .half {
+  flex: 1;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.15), transparent 45%),
+    linear-gradient(180deg, #f2ead8, #dccdab);
+  box-shadow: 0 0 40px rgba(60,45,25,.25);
+  transition: transform .7s cubic-bezier(.22,.61,.36,1);
+  transform: translateY(0);
+}
+.page-transition .half.top { transform-origin: top; }
+.page-transition .half.bottom { transform-origin: bottom; }
+
+/* Закрыт (виден) */
+.page-transition.is-closed .half.top    { transform: translateY(0); }
+.page-transition.is-closed .half.bottom { transform: translateY(0); }
+
+/* Открыт (половины уехали) */
+.page-transition.is-open .half.top    { transform: translateY(-100%); }
+.page-transition.is-open .half.bottom { transform: translateY(100%); }
+
+/* Скрыт полностью (когда анимация не нужна) */
+.page-transition.is-hidden { display: none; }
