@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Образование Беларуси: от истоков к будущему</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Образование Беларуси: от истоков к будущему</h1>
+    <p>Проект о том, как менялось образование на белорусских землях — от монастырских школ до «Беларуси интеллектуальной». Выбери раздел, чтобы узнать больше.</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="cards">
+
+    <a class="card-link card-past" href="past.html" data-section="past">
+      <span class="tag">Прошлое</span>
+      <h2>Древние времена и истоки</h2>
+      <p>Монастырские школы, Евфросиния Полоцкая, Кирилл Туровский и первые очаги просвещения.</p>
+      <button class="fact-btn" data-facts='["В XII веке при монастырях работали скриптории — мастерские по переписыванию книг.", "Евфросиния Полоцкая не только учила девочек, но и сама писала педагогические трактаты.", "В школах при Софийском соборе изучали не только церковнославянский, но и греческий и латынь."]'>Узнать факт</button>
+      <span class="scroll-line" aria-hidden="true"></span>
+    </a>
+
+    <a class="card-link card-present" href="present.html" data-section="present">
+      <span class="tag">Настоящее</span>
+      <h2>Развитие до наших дней</h2>
+      <p>Братские школы, реформы XIX века и современная государственная система образования.</p>
+      <button class="fact-btn" data-facts='["В братских школах впервые применялась классно-урочная система, которую позже обобщил Ян Коменский.", "В конце XIX века грамотность населения в белорусских губерниях составляла около 10–30%.", "После 1917 года была введена система всеобщего начального обучения и ликвидация неграмотности."]'>Узнать факт</button>
+      <span class="pulse-dot" aria-hidden="true"></span>
+    </a>
+
+    <a class="card-link card-future" href="future.html" data-section="future">
+      <span class="tag">Будущее</span>
+      <h2>Проекты будущего</h2>
+      <p>«Беларусь интеллектуальная», практико-ориентированность и интеллектуальная экономика.</p>
+      <button class="fact-btn" data-facts='["Программа «Беларусь интеллектуальная» рассчитана на 2026–2030 годы.", "Цель Национальной стратегии до 2040 года — построение «интеллектуальной экономики».", "Планируется создание учебно-производственных мастерских на базе реальных предприятий."]'>Узнать факт</button>
+    </a>
+
+  </div>
+
+  <div class="mini-timeline" aria-label="Ключевые вехи">
+    <span class="point">X–XII</span>
+    <span class="point">XVI–XVII</span>
+    <span class="point">XIX</span>
+    <span class="point">XX</span>
+    <span class="point">2027–2030</span>
+  </div>
+
+  <div class="fact-box">
+    <strong>Факт дня</strong>
+    <p class="fact" id="fact">Нажми кнопку, чтобы узнать интересный факт.</p>
+    <button class="btn" id="factBtn">Показать факт</button>
+  </div>
+
+</main>
+
+<script>
+  // Короткий клик-эффект карточек
+  document.querySelectorAll('.card-link').forEach(card => {
+    card.addEventListener('click', () => card.classList.add('is-leaving'));
+  });
+
+  // Кнопки фактов внутри карточек
+  document.querySelectorAll('.fact-btn').forEach(btn => {
+    let facts = [];
+    try { facts = JSON.parse(btn.dataset.facts); } catch (e) { facts = []; }
+    let index = 0;
+
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const card = btn.closest('.card-link, .card');
+      let box = card.querySelector('.fact-popup');
+      if (!box) {
+        box = document.createElement('div');
+        box.className = 'fact-popup';
+        card.appendChild(box);
+      }
+      box.textContent = facts[index];
+      box.style.animation = 'none';
+      box.offsetHeight;
+      box.style.animation = '';
+      index = (index + 1) % facts.length;
+    });
+  });
+
+  // Факт дня на главной
+  const facts = [
+    "В братских школах впервые применялась классно-урочная система, которую позже обобщил Ян Коменский.",
+    "Евфросиния Полоцкая основала школы при монастырях ещё в XII веке.",
+    "В конце XIX века грамотность населения в белорусских губерниях составляла около 10–30%.",
+    "Программа «Беларусь интеллектуальная» рассчитана на 2026–2030 годы.",
+    "Цель Национальной стратегии до 2040 года — построение «интеллектуальной экономики»."
+  ];
+  const factEl = document.getElementById('fact');
+  const btn = document.getElementById('factBtn');
+  btn.addEventListener('click', () => {
+    let next;
+    do { next = facts[Math.floor(Math.random() * facts.length)]; }
+    while (next === factEl.textContent && facts.length > 1);
+    factEl.textContent = next;
+  });
+</script>
+
+</body>
+</html>

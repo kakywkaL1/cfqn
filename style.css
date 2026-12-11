@@ -1,0 +1,463 @@
+:root {
+  --bg: #f7f5f0;
+  --text: #1f2933;
+  --muted: #5b6770;
+  --accent: #2e6f40;
+  --accent-light: #e6f0e9;
+  --card: #ffffff;
+  --border: #d9d2c5;
+  --gold: #c9a227;
+  --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+html { scroll-behavior: smooth; }
+
+/* ===== Шапка ===== */
+header {
+  background: linear-gradient(135deg, #2e6f40, #1f4d2c);
+  color: #fff;
+  padding: 64px 0 48px;
+  text-align: center;
+  border-bottom: 4px solid var(--gold);
+  position: relative;
+  overflow: hidden;
+}
+header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(201,162,39,.15), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(255,255,255,.08), transparent 40%);
+  pointer-events: none;
+}
+header h1 { font-size: 2.2rem; margin-bottom: 12px; position: relative; }
+header p { max-width: 680px; margin: 0 auto; opacity: .9; position: relative; }
+
+/* ===== Кнопка "назад" ===== */
+.back-link {
+  display: inline-block;
+  margin: 24px 0 0;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.back-link:hover { text-decoration: underline; }
+
+/* ===== Карточки-якоря ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  padding: 56px 0 32px;
+}
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+  will-change: transform;
+}
+.card-link::after {
+  content: "→";
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  font-size: 1.4rem;
+  color: var(--accent);
+  transition: transform .2s;
+}
+.card-link:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.08);
+  border-color: var(--accent);
+}
+.card-link:hover::after { transform: translateX(4px); }
+.card-link .tag {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+.card-link h2 { font-size: 1.3rem; margin-bottom: 8px; }
+.card-link p { color: var(--muted); font-size: .95rem; }
+
+/* ===== Микро-анимации карточек ===== */
+/* Прошлое — "свиток" */
+.card-past .scroll-line {
+  position: absolute;
+  left: 28px; right: 28px; bottom: 18px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s ease-out;
+}
+.card-past:hover .scroll-line,
+.card-past.is-leaving .scroll-line { transform: scaleX(1); }
+.card-past.is-leaving { animation: pastLeave .25s ease-out forwards; }
+@keyframes pastLeave {
+  0%   { transform: translateY(-4px) scale(1); }
+  100% { transform: translateY(-2px) scale(.98); opacity: .85; }
+}
+/* Настоящее — пульс */
+.card-present .pulse-dot {
+  position: absolute;
+  top: 26px; right: 26px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(46,111,64,.5);
+}
+.card-present:hover .pulse-dot,
+.card-present.is-leaving .pulse-dot {
+  animation: pulseDot .9s ease-out infinite;
+}
+@keyframes pulseDot {
+  0%   { box-shadow: 0 0 0 0 rgba(46,111,64,.5); }
+  70%  { box-shadow: 0 0 0 12px rgba(46,111,64,0); }
+  100% { box-shadow: 0 0 0 0 rgba(46,111,64,0); }
+}
+.card-present.is-leaving { animation: presentLeave .25s ease-out forwards; }
+@keyframes presentLeave {
+  0%   { transform: translateY(-4px) scale(1); }
+  100% { transform: translateY(-2px) scale(1.02); opacity: .85; }
+}
+/* Будущее — свечение */
+.card-future:hover::after { transform: translateX(8px); }
+.card-future.is-leaving { animation: futureLeave .25s ease-out forwards; }
+@keyframes futureLeave {
+  0%   { transform: translateY(-4px) scale(1); box-shadow: 0 12px 28px rgba(0,0,0,.08); }
+  100% { transform: translateY(-2px) scale(1.02); box-shadow: 0 0 0 6px rgba(201,162,39,.25); opacity: .85; }
+}
+
+/* ===== Кнопка факта ===== */
+.fact-btn {
+  margin-top: 16px;
+  background: transparent;
+  border: 1px dashed var(--gold);
+  color: var(--accent);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: .2s;
+  font-size: .85rem;
+  position: relative;
+  z-index: 2;
+}
+.fact-btn:hover { background: var(--accent-light); }
+
+.fact-popup {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #fffdf5;
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+  font-size: .9rem;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateY(6px);
+  animation: factIn .3s ease-out forwards;
+}
+@keyframes factIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Мини-таймлайн на главной ===== */
+.mini-timeline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 0 56px;
+  position: relative;
+  flex-wrap: wrap;
+}
+.mini-timeline::before {
+  content: "";
+  position: absolute;
+  left: 5%; right: 5%; top: 50%;
+  height: 2px;
+  background: var(--border);
+  z-index: 0;
+}
+.mini-timeline .point {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: .2s;
+}
+.mini-timeline .point:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ===== Факт дня на главной ===== */
+.fact-box {
+  background: #fffdf5;
+  border: 1px dashed var(--gold);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 0 0 56px;
+  text-align: center;
+}
+.fact-box .fact { font-size: 1.1rem; min-height: 3em; margin: 12px 0; }
+.btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+.btn:hover { background: #245a33; }
+.btn:active { transform: scale(.97); }
+
+/* ===== Внутренние страницы ===== */
+section { padding: 56px 0; }
+section h2 {
+  font-size: 1.7rem;
+  margin-bottom: 8px;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+section h2::before {
+  content: "";
+  width: 8px;
+  height: 28px;
+  background: var(--gold);
+  border-radius: 4px;
+}
+.lead { color: var(--muted); margin-bottom: 28px; max-width: 760px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  transition: transform .2s, box-shadow .2s;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.07); }
+.card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.card .tag {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.card p { color: var(--muted); font-size: .95rem; }
+
+/* ===== Таймлайн ===== */
+.timeline { position: relative; margin-top: 10px; padding-left: 24px; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px; top: 4px; bottom: 4px;
+  width: 2px;
+  background: var(--border);
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: drawLine .8s ease-out .2s forwards;
+}
+@keyframes drawLine { to { transform: scaleY(1); } }
+.event { position: relative; padding: 0 0 26px 8px; opacity: 0; animation: eventIn .4s ease-out forwards; }
+.event:nth-child(1) { animation-delay: .4s; }
+.event:nth-child(2) { animation-delay: .55s; }
+.event:nth-child(3) { animation-delay: .7s; }
+.event:nth-child(4) { animation-delay: .85s; }
+.event:nth-child(5) { animation-delay: 1s; }
+.event:nth-child(6) { animation-delay: 1.15s; }
+@keyframes eventIn { to { opacity: 1; } }
+.event::before {
+  content: "";
+  position: absolute;
+  left: -24px; top: 6px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.event time { font-weight: 700; color: var(--accent); font-size: .9rem; }
+.event p { color: var(--muted); font-size: .95rem; }
+
+/* ===== Каскад карточек ===== */
+.grid .card {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: cardIn .5s cubic-bezier(.22,.61,.36,1) forwards;
+}
+.grid .card:nth-child(1) { animation-delay: .1s; }
+.grid .card:nth-child(2) { animation-delay: .2s; }
+.grid .card:nth-child(3) { animation-delay: .3s; }
+@keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+
+/* ===== Подвал ===== */
+footer {
+  background: #1f2933;
+  color: #cfd8dc;
+  text-align: center;
+  padding: 28px 20px;
+  font-size: .9rem;
+  margin-top: 40px;
+}
+
+/* ===== Пульс page-hero ===== */
+/* body[data-section="past"] .page-hero {
+  animation: pulsePast 1.2s ease-out both;
+}
+@keyframes pulsePast {
+  0%   { opacity: 0; transform: scale(.94); }
+  40%  { opacity: 1; transform: scale(1.02); }
+  60%  { transform: scale(.99); }
+  80%  { transform: scale(1.01); }
+  100% { opacity: 1; transform: scale(1); }
+} */
+body[data-section="present"] .page-hero {
+  animation: pulsePresent 1s cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes pulsePresent {
+  0%   { opacity: 0; transform: scale(.9); }
+  30%  { opacity: 1; transform: scale(1.04); }
+  50%  { transform: scale(.98); }
+  70%  { transform: scale(1.02); }
+  100% { opacity: 1; transform: scale(1); }
+}
+body[data-section="future"] .page-hero {
+  animation: pulseFuture .9s ease-out both;
+}
+@keyframes pulseFuture {
+  0%   { opacity: 0; transform: scale(.88); filter: blur(2px); }
+  25%  { opacity: 1; transform: scale(1.05); filter: blur(0); }
+  45%  { transform: scale(.97); }
+  65%  { transform: scale(1.03); }
+  85%  { transform: scale(.99); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ===== Индивидуальное оформление разделов ===== */
+/* Прошлое — тёплый пергамент */
+body[data-section="past"] {
+  background:
+    radial-gradient(circle at 10% 10%, rgba(201,162,39,.06), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(46,111,64,.05), transparent 40%),
+    #f9f5ec;
+}
+body[data-section="past"] header {
+  background: linear-gradient(135deg, #6b4f1d, #3e2f12);
+}
+body[data-section="past"] section h2::before { background: var(--gold); }
+
+/* Настоящее — зелёный ритм */
+body[data-section="present"] {
+  background:
+    linear-gradient(rgba(46,111,64,.04) 1px, transparent 1px) 0 0 / 100% 32px,
+    var(--bg);
+}
+body[data-section="present"] header {
+  background: linear-gradient(135deg, #2e6f40, #1f4d2c);
+}
+
+/* Будущее — тёмный неон */
+body[data-section="future"] {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(46,111,64,.12), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(201,162,39,.10), transparent 45%),
+    #0e1512;
+  color: #e6efe9;
+}
+body[data-section="future"] header {
+  background: linear-gradient(135deg, #0f1e17, #1b3a2a);
+  border-bottom-color: #3ad29f;
+}
+body[data-section="future"] .card {
+  background: #14201b;
+  border-color: #24352c;
+}
+body[data-section="future"] .card h3 { color: #b9f0d6; }
+body[data-section="future"] .card p { color: #9db3a7; }
+body[data-section="future"] section h2 { color: #3ad29f; }
+body[data-section="future"] section h2::before { background: #3ad29f; }
+body[data-section="future"] .lead { color: #9db3a7; }
+body[data-section="future"] .back-link { color: #3ad29f; }
+body[data-section="future"] .timeline::before { background: #24352c; }
+body[data-section="future"] .event::before {
+  background: #3ad29f;
+  border-color: #0e1512;
+  box-shadow: 0 0 0 2px #3ad29f, 0 0 12px rgba(58,210,159,.5);
+}
+body[data-section="future"] .event time { color: #3ad29f; }
+body[data-section="future"] .event p { color: #9db3a7; }
+body[data-section="future"] .fact-popup {
+  background: #14201b;
+  border-left-color: #3ad29f;
+  color: #9db3a7;
+}
+body[data-section="future"] .fact-btn { color: #3ad29f; border-color: #3ad29f; }
+body[data-section="future"] .fact-btn:hover { background: #1b3a2a; }
+
+/* ===== View Transitions API ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .card-past   { view-transition-name: card-past; }
+  .card-present{ view-transition-name: card-present; }
+  .card-future { view-transition-name: card-future; }
+  .page-hero   { view-transition-name: hero; }
+  ::view-transition-group(hero) { animation-duration: 420ms; }
+}
+
+/* ===== Уважение к reduced-motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .grid .card, .event, .timeline::before { opacity: 1 !important; transform: none !important; }
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 600px) {
+  header { padding: 44px 0 32px; }
+  header h1 { font-size: 1.6rem; }
+  section { padding: 40px 0; }
+  .cards { padding: 36px 0 24px; }
+  .mini-timeline { justify-content: center; }
+  .mini-timeline::before { display: none; }
+}

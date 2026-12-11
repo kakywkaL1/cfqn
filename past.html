@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Прошлое · Образование Беларуси</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ===== Старая бумага: фон страницы ===== */
+  html, body { height: 100%; }
+  body[data-section="past"] {
+    background-color: #efe6d2;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(180,150,100,.10), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(140,110,70,.08), transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,.18), transparent 60%),
+      repeating-linear-gradient(0deg,
+        rgba(150,130,90,.035) 0 1px,
+        transparent 1px 3px),
+      linear-gradient(180deg, #f3ebd8 0%, #ece0c4 40%, #e3d6b8 70%, #dccdab 100%);
+    background-attachment: fixed;
+    color: #3a2f1f;
+    min-height: 100vh;
+  }
+
+  body[data-section="past"]::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .35;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='5'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/></svg>");
+    mix-blend-mode: multiply;
+  }
+
+  header, main { position: relative; z-index: 1; }
+
+  /* ===== Заголовок ===== */
+  header {
+    background: transparent !important;
+    border-bottom: none !important;
+    color: #3a2f1f;
+    padding: 64px 0 24px;
+    text-align: center;
+  }
+  header h1 { font-size: 2.2rem; margin-bottom: 10px; color: #4a3a22; }
+  header p { max-width: 680px; margin: 0 auto; color: #6b5a3d; opacity: 1; }
+
+  /* ===== Заголовки секций ===== */
+  section { padding: 40px 0; }
+  section h2 {
+    color: #4a3a22;
+    font-size: 1.6rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+  section h2::before { display: none !important; content: none !important; }
+
+  .lead { color: #6b5a3d; margin-bottom: 24px; max-width: 800px; }
+
+  /* ===== Текстовые блоки (доп. информация) ===== */
+  .info-block {
+    max-width: 820px;
+    margin: 0 auto 28px;
+    line-height: 1.8;
+    color: #4a3a22;
+  }
+  .info-block p { margin-bottom: 14px; }
+  .info-block p:last-child { margin-bottom: 0; }
+  .info-block strong { color: #3a2f1f; }
+
+  /* ===== Карточки ===== */
+  .card {
+    background: rgba(255,250,238,.75);
+    border: 1px solid rgba(150,130,90,.35);
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow:
+      0 2px 4px rgba(60,45,25,.08),
+      0 8px 18px rgba(60,45,25,.06);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 4px 8px rgba(60,45,25,.12),
+      0 14px 26px rgba(60,45,25,.10);
+  }
+  .card h3 { color: #4a3a22; }
+  .card p { color: #5a4a32; }
+  .card .tag {
+    color: #6b5a3d;
+    background: rgba(200,180,140,.35);
+  }
+
+  /* ===== Кнопки фактов ===== */
+  .fact-btn {
+    border: 1px dashed #b8a680;
+    color: #6b5a3d;
+    background: transparent;
+    margin-top: 12px;
+  }
+  .fact-btn:hover { background: rgba(200,180,140,.25); }
+  .fact-popup {
+    background: rgba(255,250,238,.9);
+    border-left: 3px solid #b8a680;
+    color: #5a4a32;
+  }
+
+  /* ===== Убираем подвал ===== */
+  footer { display: none !important; }
+
+  /* ===== Убираем анимацию перехода ===== */
+  .scroll-stage, .page-shadow, .skip-hint { display: none !important; }
+  .page-content {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .back-link { color: #6b5a3d; }
+  .back-link:hover { color: #4a3a22; }
+
+  /* ===== Адаптив ===== */
+  @media (max-width: 600px) {
+    header { padding: 44px 0 16px; }
+    header h1 { font-size: 1.6rem; }
+    section { padding: 28px 0; }
+  }
+</style>
+</head>
+<body data-section="past">
+
+<header class="page-hero">
+  <div class="container">
+    <h1>Древние времена и истоки</h1>
+    <p>Как зарождалось образование на белорусских землях.</p>
+  </div>
+</header>
+
+<main class="container page-content">
+  <a class="back-link" href="index.html">← На главную</a>
+
+  <!-- ===== Секция 1: Школы ===== -->
+  <section>
+    <div class="info-block">
+      <p>Первые школы на белорусских землях открывались <strong>при княжеских дворах, церковных приходах и монастырях</strong> в крупных городах — Полоцке, Турове, Новогрудке. В Полоцке около 1000 года была основана епископская кафедра, а при Софийском соборе (построен в середине XI века) существовала школа и была заложена основа первой на территории Беларуси библиотеки.</p>
+      <p>Помимо церковнославянского, греческого и латинского языков, в школах изучали <strong>риторику, диалектику и грамматику</strong> — элементы «свободных наук». Обучение часто велось индивидуально: учитель занимался с одним учеником, а «мастера грамоты» — дьячки и мирские люди — обучали детей за плату.</p>
+      <p>При монастырях работали <strong>скриптории</strong> — мастерские по переписыванию книг. В Турове, одном из крупнейших центров книжности, при монастырях создавались скриптории, где изучали языки, читали книги и знакомили учеников с риторикой.</p>
+    </div>
+  </section>
+
+  <!-- ===== Секция 2: Евфросиния Полоцкая ===== -->
+  <section>
+    <h2>Евфросиния Полоцкая: больше, чем школа</h2>
+
+    <div class="info-block">
+      <p>Основанные Евфросинией монастыри стали <strong>центром просвещения Полоцкого княжества</strong>. При них работали библиотеки, иконописные и ювелирные мастерские, скриптории. В школах преподавали чтение, письмо, греческий и латинский языки, нотную грамоту и церковные песнопения.</p>
+      <p>Но программа была шире обычной: ученики получали знания по <strong>природоведению, риторике и медицине</strong>, большое внимание уделялось истории — они должны были знать родословную династии Рагвалодовичей и значимые события прошлого Полоцкой земли. Учиться могли даже дети простых горожан.</p>
+      <p>Вокруг Евфросинии сложился <strong>первый в истории белорусский кружок женщин-просветительниц</strong>: в монастырской школе знания получали её родная сестра Гордислава (в монашестве Евдокия), двоюродная сестра Звенислава (Евпраксия), племянницы Кириана и Ольга.</p>
+    </div>
+
+    <div class="grid" style="margin-top: 24px;">
+      <div class="card">
+        <span class="tag">XII век</span>
+        <h3>Школы при монастырях</h3>
+        <p>Чтение, письмо, греческий и латынь, нотная грамота, церковные песнопения. Плюс природоведение, риторика, медицина и история.</p>
+        <button class="fact-btn" data-facts='["В школах Евфросинии учились не только знатные, но и дети простых горожан.", "При монастырях работали скриптории — мастерские по переписыванию книг.", "Евфросиния сама преподавала воспитанницам «вежество» — народную педагогику."]'>Узнать факт</button>
+      </div>
+      <div class="card">
+        <span class="tag">Ок. 1128</span>
+        <h3>Спасо-Преображенский монастырь</h3>
+        <p>Основан Евфросинией. При нём — школа, библиотека, иконописная мастерская. Стал центром просвещения в Полоцком княжестве.</p>
+        <button class="fact-btn" data-facts='["Евфросиния основала женский и мужской монастыри в Полоцке.", "В монастырях действовали мастерские по переписыванию книг и иконописные мастерские.", "Евфросиния вела Полоцкую летопись и собирала библиотеку Софийского собора."]'>Узнать факт</button>
+      </div>
+      <div class="card">
+        <span class="tag">XII век</span>
+        <h3>Кирилл Туровский</h3>
+        <p>«Златоуст» древней Руси. Его произведения переписывались и читались далеко за пределами Турова — в Болгарии, Сербии, на Руси.</p>
+        <button class="fact-btn" data-facts='["Кирилл Туровский был первым известным на Руси столпником — затворником, жившим в монастырской башне.", "До нас дошло около 70 его произведений: слова, поучения, молитвы, каноны.", "В 1569 году Иван Фёдоров напечатал произведения Кирилла Туровского в Заблудове."]'>Узнать факт</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Секция 3: Кирилл Туровский ===== -->
+  <section>
+    <h2>Кирилл Туровский: слово, которое читали столетиями</h2>
+
+    <div class="info-block">
+      <p>Кирилл Туровский получил хорошее домашнее образование, а затем учился у <strong>греческих наставников</strong>, служивших при дворе туровского князя. Он глубоко знал классическую и византийскую риторику и поэтику. Современники называли его «Златоустом, паче всех воссиявшим нам на Руси».</p>
+      <p>Литературное наследие Кирилла составляет <strong>золотой фонд древнерусской литературы</strong>. Его «слова», «поучения», «сказания», «молитвы» и «притчи» распространялись по всем восточно- и южнославянским землям, встречаясь в сербских и болгарских списках. Произведения переписывались вплоть до XIX века и включались в сборники «Златоуст» и «Торжественник» рядом с классическими образцами античной ораторской прозы.</p>
+      <p>В 1569 году в белорусском местечке Заблудов <strong>Иван Фёдоров и Пётр Тимофеев Мстиславец</strong> впервые напечатали произведения Кирилла Туровского, поместив «Слово на Вознесение» в «Евангелие учительное».</p>
+    </div>
+  </section>
+  <!-- ===== Источники ===== -->
+  <section class="sources-section">
+    <h2>Источники и материалы</h2>
+    <ul class="sources-list">
+      <li>
+        <strong>Национальная библиотека Беларуси.</strong> Материалы о просветительской деятельности Евфросинии Полоцкой и школах при монастырях.
+        <span class="source-note">Сведения о программе обучения и о первом кружке женщин-просветительниц.</span>
+      </li>
+      <li>
+        <strong>Национальная библиотека Беларуси.</strong> Туровское Евангелие XI века — древнейший памятник книжной культуры на территории Беларуси.
+        <span class="source-note">Найдено в 1865 году в Турове; хранится в Библиотеке Академии наук Литвы им. Врублевских. Свидетельствует о высоком уровне книжности в Турове.</span>
+      </li>
+      <li>
+        <strong>Репозиторий БарГУ.</strong> Материалы о Евфросинии Полоцкой как одной из самых образованных женщин Европы XII века.
+        <span class="source-note">Сведения о переписывании книг, Полоцкой летописи, переводах с греческого и латинского, школе при монастыре.</span>
+      </li>
+      <li>
+        <strong>Центральная научная библиотека НАН Беларуси.</strong> День памяти преподобной Евфросинии Полоцкой.
+        <span class="source-note">Сведения о школе по обучению монахинь переписыванию книг при Спасском монастыре и об основах женского образования.</span>
+      </li>
+    </ul>
+  </section>
+</main>
+<style>
+  /* ===== Источники ===== */
+.sources-section {
+  max-width: 820px;
+  margin: 48px auto 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(150,130,90,.3);
+}
+.sources-section h2 {
+  font-size: 1.2rem;
+  color: #4a3a22;
+  margin-bottom: 16px;
+}
+.sources-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+.sources-list li {
+  margin-bottom: 14px;
+  padding-left: 16px;
+  border-left: 2px solid rgba(184,166,128,.5);
+  color: #4a3a22;
+  font-size: .92rem;
+  line-height: 1.6;
+}
+.sources-list li strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #3a2f1f;
+}
+.source-note {
+  display: block;
+  margin-top: 2px;
+  color: #6b5a3d;
+  font-size: .85rem;
+}
+.sources-disclaimer {
+  color: #8a7650;
+  font-size: .8rem;
+  font-style: italic;
+}
+</style>
+<script>
+  document.querySelectorAll('.fact-btn').forEach(btn => {
+    let facts = [];
+    try { facts = JSON.parse(btn.dataset.facts); } catch (e) { facts = []; }
+    let index = 0;
+
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const card = btn.closest('.card');
+      let box = card.querySelector('.fact-popup');
+      if (!box) {
+        box = document.createElement('div');
+        box.className = 'fact-popup';
+        card.appendChild(box);
+      }
+      box.textContent = facts[index];
+      box.style.animation = 'none';
+      box.offsetHeight;
+      box.style.animation = '';
+      index = (index + 1) % facts.length;
+    });
+  });
+</script>
+
+</body>
+</html>

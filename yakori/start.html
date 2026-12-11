@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Этапы улучшения образования Беларуси</title>
+<style>
+
+
+  /* ===== Базовые настройки ===== */
+  :root {
+    --bg: #f7f5f0;
+    --text: #1f2933;
+    --muted: #5b6770;
+    --accent: #2e6f40;
+    --accent-light: #e6f0e9;
+    --card: #ffffff;
+    --border: #d9d2c5;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* ===== Шапка ===== */
+  header {
+    background: linear-gradient(135deg, #2e6f40, #1f4d2c);
+    color: #fff;
+    padding: 64px 0 48px;
+    text-align: center;
+    border-bottom: 4px solid #c9a227; /* золотистый акцент */
+  }
+  header h1 { font-size: 2.2rem; margin-bottom: 12px; }
+  header p { max-width: 640px; margin: 0 auto; opacity: .9; }
+
+  /* ===== Навигация ===== */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav ul { display: flex; justify-content: center; gap: 8px; list-style: none; padding: 10px; flex-wrap: wrap; }
+  nav a {
+    text-decoration: none; color: var(--text); font-weight: 600;
+    padding: 8px 16px; border-radius: 999px; transition: .2s;
+  }
+  nav a:hover, nav a:focus { background: var(--accent-light); color: var(--accent); }
+
+  /* ===== Секции ===== */
+  section { padding: 56px 0; }
+  section h2 {
+    font-size: 1.7rem; margin-bottom: 8px; color: var(--accent);
+    display: flex; align-items: center; gap: 10px;
+  }
+  section h2::before {
+    content: ""; width: 8px; height: 28px; background: #c9a227; border-radius: 4px;
+  }
+  .lead { color: var(--muted); margin-bottom: 28px; max-width: 760px; }
+
+  /* ===== Карточки ===== */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px; transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.07); }
+  .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .card .tag {
+    display: inline-block; font-size: .75rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .04em; color: var(--accent); background: var(--accent-light);
+    padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .card p { color: var(--muted); font-size: .95rem; }
+
+  /* ===== Таймлайн ===== */
+  .timeline { position: relative; margin-top: 10px; padding-left: 24px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 7px; top: 4px; bottom: 4px;
+    width: 2px; background: var(--border);
+  }
+  .event { position: relative; padding: 0 0 26px 8px; }
+  .event::before {
+    content: ""; position: absolute; left: -24px; top: 6px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--accent); border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .event time { font-weight: 700; color: var(--accent); font-size: .9rem; }
+  .event p { color: var(--muted); font-size: .95rem; }
+
+  /* ===== Интерактив: переключатель фактов ===== */
+  .fact-box {
+    background: #fffdf5; border: 1px dashed #c9a227; border-radius: var(--radius);
+    padding: 24px; margin-top: 28px; text-align: center;
+  }
+  .fact-box .fact { font-size: 1.1rem; min-height: 3em; margin: 12px 0; }
+  .btn {
+    background: var(--accent); color: #fff; border: none; border-radius: 999px;
+    padding: 10px 22px; font-weight: 600; cursor: pointer; transition: .2s;
+  }
+  .btn:hover { background: #245a33; }
+  .btn:active { transform: scale(.97); }
+
+  /* ===== Подвал ===== */
+  footer {
+    background: #1f2933; color: #cfd8dc; text-align: center;
+    padding: 28px 20px; font-size: .9rem;
+  }
+
+  /* ===== Адаптив ===== */
+  @media (max-width: 600px) {
+    header { padding: 44px 0 32px; }
+    header h1 { font-size: 1.6rem; }
+    section { padding: 40px 0; }
+  }
+  /* Плавная прокрутка */
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>От истоков прошлого к будущему</h1>
+    <p>Изменения образования на белорусских землях - от монастырских школ до современного образования</p>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#past">Прошлое</a></li>
+    <li><a href="#present">Настоящее</a></li>
+    <li><a href="#future">Будущее</a></li>
+    <li><a href="#timeline">Таймлайн</a></li>
+  </ul>
+</nav>
+
+<main class="container">
+
+  <!-- ПРОШЛОЕ -->
+  <section id="past">
+    <h2>Древние времена и истоки</h2>
+    <p class="lead"></p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">X–XII вв.</span>
+        <h3>Первые очаги просвещения</h3>
+        <p>Школы при Софийском соборе в Полоцке и монастырях Турова. Изучали церковнославянский, греческий, латынь и риторику.</p>
+      </div>
+      <div class="card">
+        <span class="tag">XII век</span>
+        <h3>Евфросиния Полоцкая</h3>
+        <p>Основала монастыри со школами, обучала девочек письму и чтению, писала педагогические трактаты.</p>
+      </div>
+      <div class="card">
+        <span class="tag">XII век</span>
+        <h3>Кирилл Туровский</h3>
+        <p>Просветитель, чья деятельность связана с Туровом — крупным центром культуры и образования того времени.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- НАСТОЯЩЕЕ -->
+  <section id="present">
+    <h2>Развитие до настоящего времени</h2>
+    <p class="lead"></p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">XVI–XVII вв.</span>
+        <h3>Братские школы</h3>
+        <p>При православных братствах в Вильно, Могилёве, Минске. Впервые применялась классно-урочная система, обучение на доступном языке.</p>
+      </div>
+      <div class="card">
+        <span class="tag">XIX век</span>
+        <h3>Реформы и русификация</h3>
+        <p>Открывались реальные училища и учительские семинарии, но политика русификации ограничивала доступ к образованию.</p>
+      </div>
+      <div class="card">
+        <span class="tag">XX–XXI вв.</span>
+        <h3>Современная система</h3>
+        <p>Всеобщее обучение, ликвидация неграмотности, обучение на родном языке. Сегодня — развитая система, которая модернизируется.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- БУДУЩЕЕ -->
+  <section id="future">
+    <h2>Проекты будущего</h2>
+    <p class="lead"></p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">2026–2030</span>
+        <h3>«Беларусь интеллектуальная»</h3>
+        <p>Государственная программа повышения качества образования: «Детский сад и школа», «Дети и молодёжь», «Профессиональные кадры».</p>
+      </div>
+      <div class="card">
+        <span class="tag">Практика</span>
+        <h3>Практико-ориентированность</h3>
+        <p>Учебно-производственные мастерские на базе предприятий: учащиеся колледжей учатся прямо на производстве.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Технологии</span>
+        <h3>Интеллектуальная экономика</h3>
+        <p>Подготовка кадров в IT, искусственном интеллекте, робототехнике и цифровых технологиях к 2040 году.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ТАЙМЛАЙН -->
+  <section id="timeline">
+    <h2>Ключевые вехи</h2>
+    <div class="timeline">
+      <div class="event"><time>X–XII вв.</time><p>Школы при монастырях и Софийском соборе в Полоцке.</p></div>
+      <div class="event"><time>XII век</time><p>Просветительская деятельность Евфросинии Полоцкой и Кирилла Туровского.</p></div>
+      <div class="event"><time>XVI–XVII вв.</time><p>Братские школы, классно-урочная система.</p></div>
+      <div class="event"><time>XIX век</time><p>Учительские семинарии и реальные училища.</p></div>
+      <div class="event"><time>XX век</time><p>Всеобщее обучение и ликвидация неграмотности.</p></div>
+      <div class="event"><time>2026–2030</time><p>Программа «Беларусь интеллектуальная».</p></div>
+    </div>
+
+    <!-- Интерактив -->
+    <div class="fact-box">
+      <strong>Факт дня</strong>
+      <p class="fact" id="fact">Нажми кнопку, чтобы узнать интересный факт.</p>
+      <button class="btn" id="factBtn">Показать факт</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    Проект «Образование Беларуси: от истоков к будущему» · Учебный конкурсный проект
+  </div>
+</footer>
+
+<script>
+  // Простой интерактив: случайный факт
+  const facts = [
+    "В братских школах впервые применялась классно-урочная система, которую позже обобщил Ян Коменский.",
+    "Евфросиния Полоцкая основала школы при монастырях ещё в XII веке.",
+    "В конце XIX века грамотность населения в белорусских губерниях составляла около 10–30%.",
+    "Программа «Беларусь интеллектуальная» рассчитана на 2026–2030 годы.",
+    "Цель Национальной стратегии до 2040 года — построение «интеллектуальной экономики».",
+    "",
+  ];
+  const factEl = document.getElementById('fact');
+  const btn = document.getElementById('factBtn');
+  btn.addEventListener('click', () => {
+    let next;
+    do { next = facts[Math.floor(Math.random() * facts.length)]; }
+    while (next === factEl.textContent && facts.length > 1);
+    factEl.textContent = next;
+  });
+</script>
+
+</body>
+</html>
