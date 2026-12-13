@@ -4,9 +4,301 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Образование Беларуси: от истоков к будущему</title>
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ===== Базовые стили ===== */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    background: #f7f5f0;
+    color: #1f2933;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* ===== Шапка ===== */
+  header {
+    background: linear-gradient(135deg, #2e6f40, #1f4d2c);
+    color: #fff;
+    padding: 64px 0 48px;
+    text-align: center;
+    border-bottom: 4px solid #c9a227;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(201,162,39,.15), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(255,255,255,.08), transparent 40%);
+    pointer-events: none;
+  }
+  header h1 { font-size: 2.2rem; margin-bottom: 12px; position: relative; }
+  header p { max-width: 680px; margin: 0 auto; opacity: .9; position: relative; }
+
+  /* ===== Карточки ===== */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    padding: 56px 0 32px;
+  }
+  .card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: #fff;
+    border: 1px solid #d9d2c5;
+    border-radius: 16px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+    will-change: transform;
+  }
+  .card-link::after {
+    content: "→";
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    font-size: 1.4rem;
+    color: #2e6f40;
+    transition: transform .2s;
+  }
+  .card-link:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.08);
+    border-color: #2e6f40;
+  }
+  .card-link:hover::after { transform: translateX(4px); }
+  .card-link .tag {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #2e6f40;
+    background: #e6f0e9;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .card-link h2 { font-size: 1.3rem; margin-bottom: 8px; }
+  .card-link p { color: #5b6770; font-size: .95rem; }
+
+  /* ===== Свиток (для past) ===== */
+  .page-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .page-transition .half {
+    flex: 1;
+    position: relative;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,.15), transparent 45%),
+      linear-gradient(180deg, #f2ead8, #dccdab);
+    box-shadow: 0 0 40px rgba(60,45,25,.25);
+    transition: transform .7s cubic-bezier(.22,.61,.36,1);
+    transform: translateY(0);
+  }
+  .page-transition .half.top    { transform-origin: top; }
+  .page-transition .half.bottom { transform-origin: bottom; }
+  .page-transition.is-open .half.top    { transform: translateY(calc(-100% + 14px)); }
+  .page-transition.is-open .half.bottom { transform: translateY(calc(100% - 14px)); }
+  .page-transition.is-hidden { display: none; }
+
+  .page-transition .curl {
+    position: absolute;
+    left: 0; right: 0;
+    height: 56px;
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 8px rgba(60,45,25,.28)) blur(.3px);
+  }
+  .page-transition .half.top    .curl { bottom: 0; }
+  .page-transition .half.bottom .curl { top: 0; transform: scaleY(-1); }
+  .page-transition .curl .layer {
+    position: absolute;
+    left: 0; right: 0;
+    will-change: transform;
+  }
+  .page-transition .curl .layer.back,
+  .page-transition .curl .layer.mid,
+  .page-transition .curl .layer.front {
+    -webkit-mask-image: linear-gradient(90deg,
+      transparent 0%, rgba(0,0,0,.15) 2%, rgba(0,0,0,.5) 5%,
+      rgba(0,0,0,.85) 8%, #000 12%, #000 88%,
+      rgba(0,0,0,.85) 92%, rgba(0,0,0,.5) 95%,
+      rgba(0,0,0,.15) 98%, transparent 100%);
+            mask-image: linear-gradient(90deg,
+      transparent 0%, rgba(0,0,0,.15) 2%, rgba(0,0,0,.5) 5%,
+      rgba(0,0,0,.85) 8%, #000 12%, #000 88%,
+      rgba(0,0,0,.85) 92%, rgba(0,0,0,.5) 95%,
+      rgba(0,0,0,.15) 98%, transparent 100%);
+  }
+  .page-transition .curl .wavy {
+    position: absolute;
+    inset: 0;
+    filter: url(#wavyPaper);
+  }
+  .page-transition .curl .layer.back {
+    top: 8px; height: 44px; border-radius: 50% / 10px;
+    background: linear-gradient(180deg, #c4b48e 0%, #a89468 60%, #8a7650 100%);
+    box-shadow: inset 0 4px 6px rgba(60,45,25,.3), 0 6px 12px rgba(60,45,25,.2), 0 14px 24px rgba(60,45,25,.12);
+    transform: translateY(2px) scaleX(1.005);
+  }
+  .page-transition .curl .layer.mid {
+    top: 2px; height: 44px; border-radius: 50% / 10px;
+    background:
+      linear-gradient(90deg, rgba(60,45,25,.08) 0%, transparent 16%, transparent 84%, rgba(60,45,25,.08) 100%),
+      linear-gradient(180deg,
+        #f6efdd 0%, #f2e9d3 8%, #ece0c4 18%, #e5d7b6 28%,
+        #dccdaa 38%, #d2c19a 48%, #c8b58c 58%, #bfab80 68%,
+        #c6b389 78%, #d2c19a 88%, #e0d2b0 96%, #e8dcc2 100%);
+    box-shadow: inset 0 4px 6px rgba(255,255,255,.35), inset 0 -4px 8px rgba(60,45,25,.15), 0 2px 6px rgba(60,45,25,.12);
+  }
+  .page-transition .curl .layer.front {
+    top: 0; height: 38px; border-radius: 50% / 8px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.0) 0%, rgba(255,255,255,.35) 22%, rgba(255,255,255,.0) 45%),
+      repeating-linear-gradient(90deg, rgba(150,130,90,.04) 0 1px, rgba(150,130,90,.01) 1px 3px, transparent 3px 8px),
+      linear-gradient(180deg, #f8f1e0, #ece0c4 60%, #dccdaa);
+    box-shadow: inset 0 -2px 4px rgba(60,45,25,.08);
+    opacity: .95;
+  }
+  .page-transition .curl .layer.depth {
+    top: 40px; height: 14px; border-radius: 0;
+    background: linear-gradient(180deg, rgba(60,45,25,.22), rgba(60,45,25,0));
+    transform: none;
+  }
+
+  /* ===== Двери (для future) ===== */
+  .gate {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .gate.is-hidden { display: none; }
+
+  .gate-door {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 50%;
+    background:
+      linear-gradient(180deg, #2a2f2c 0%, #1a1f1d 40%, #0f1211 100%);
+    border: 1px solid #3a403d;
+    box-shadow: inset 0 0 60px rgba(0,0,0,.8);
+    transition: transform .8s cubic-bezier(.22,.61,.36,1);
+    overflow: hidden;
+  }
+  .gate-door.left  { left: 0;  transform: translateX(-100%); }
+  .gate-door.right { right: 0; transform: translateX(100%); }
+
+  .gate.is-closed .gate-door.left  { transform: translateX(0); }
+  .gate.is-closed .gate-door.right { transform: translateX(0); }
+
+  .gate-door::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,.2) 0 40px, transparent 40px 80px),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.15) 0 2px, transparent 2px 4px);
+    opacity: .7;
+  }
+
+  .gate-bolt {
+    position: absolute;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #6a7570, #2a2f2c 70%);
+    box-shadow: inset 0 1px 2px rgba(255,255,255,.2), 0 1px 2px rgba(0,0,0,.5);
+    z-index: 2;
+  }
+  .gate-bolt::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: rgba(0,0,0,.4);
+  }
+  .gate-door.left .gate-bolt:nth-child(1) { top: 15%; left: 20%; }
+  .gate-door.left .gate-bolt:nth-child(2) { bottom: 15%; left: 20%; }
+  .gate-door.left .gate-bolt:nth-child(3) { top: 50%; left: 10%; transform: translateY(-50%); }
+  .gate-door.right .gate-bolt:nth-child(1) { top: 15%; right: 22%; }
+  .gate-door.right .gate-bolt:nth-child(2) { bottom: 15%; right: 22%; }
+  .gate-door.right .gate-bolt:nth-child(3) { top: 50%; right: 12%; transform: translateY(-50%); }
+
+  /* ===== Адаптив ===== */
+  @media (max-width: 600px) {
+    header { padding: 44px 0 32px; }
+    header h1 { font-size: 1.6rem; }
+    .cards { padding: 36px 0 24px; }
+  }
+</style>
 </head>
 <body>
+
+<!-- SVG-фильтр для скрутки -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wavyPaper" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.08" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- Свиток (для past) -->
+<div class="page-transition is-open is-hidden" id="pageTransition">
+  <div class="half top">
+    <div class="curl">
+      <div class="layer back"></div>
+      <div class="wavy">
+        <div class="layer mid"></div>
+        <div class="layer front"></div>
+      </div>
+      <div class="layer depth"></div>
+    </div>
+  </div>
+  <div class="half bottom">
+    <div class="curl">
+      <div class="layer back"></div>
+      <div class="wavy">
+        <div class="layer mid"></div>
+        <div class="layer front"></div>
+      </div>
+      <div class="layer depth"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Двери (для future) -->
+<div class="gate is-hidden" id="gate">
+  <div class="gate-door left">
+    <div class="gate-bolt"></div>
+    <div class="gate-bolt"></div>
+    <div class="gate-bolt"></div>
+  </div>
+  <div class="gate-door right">
+    <div class="gate-bolt"></div>
+    <div class="gate-bolt"></div>
+    <div class="gate-bolt"></div>
+  </div>
+</div>
 
 <header>
   <div class="container">
@@ -16,97 +308,94 @@
 </header>
 
 <main class="container">
-
   <div class="cards">
 
-    <a class="card-link card-past" href="past.html" data-section="past">
+    <a class="card-link card-past" href="past.html">
       <span class="tag">Прошлое</span>
       <h2>Древние времена и истоки</h2>
       <p>Монастырские школы, Евфросиния Полоцкая, Кирилл Туровский и первые очаги просвещения.</p>
-      <button class="fact-btn" data-facts='["В XII веке при монастырях работали скриптории — мастерские по переписыванию книг.", "Евфросиния Полоцкая не только учила девочек, но и сама писала педагогические трактаты.", "В школах при Софийском соборе изучали не только церковнославянский, но и греческий и латынь."]'>Узнать факт</button>
-      <span class="scroll-line" aria-hidden="true"></span>
     </a>
 
-    <a class="card-link card-present" href="present.html" data-section="present">
+    <a class="card-link card-present" href="present.html">
       <span class="tag">Настоящее</span>
       <h2>Развитие до наших дней</h2>
       <p>Братские школы, реформы XIX века и современная государственная система образования.</p>
-      <button class="fact-btn" data-facts='["В братских школах впервые применялась классно-урочная система, которую позже обобщил Ян Коменский.", "В конце XIX века грамотность населения в белорусских губерниях составляла около 10–30%.", "После 1917 года была введена система всеобщего начального обучения и ликвидация неграмотности."]'>Узнать факт</button>
-      <span class="pulse-dot" aria-hidden="true"></span>
     </a>
 
-    <a class="card-link card-future" href="future.html" data-section="future">
+    <a class="card-link card-future" href="future.html">
       <span class="tag">Будущее</span>
       <h2>Проекты будущего</h2>
       <p>«Беларусь интеллектуальная», практико-ориентированность и интеллектуальная экономика.</p>
-      <button class="fact-btn" data-facts='["Программа «Беларусь интеллектуальная» рассчитана на 2026–2030 годы.", "Цель Национальной стратегии до 2040 года — построение «интеллектуальной экономики».", "Планируется создание учебно-производственных мастерских на базе реальных предприятий."]'>Узнать факт</button>
     </a>
 
   </div>
-
-  <div class="mini-timeline" aria-label="Ключевые вехи">
-    <span class="point">X–XII</span>
-    <span class="point">XVI–XVII</span>
-    <span class="point">XIX</span>
-    <span class="point">XX</span>
-    <span class="point">2027–2030</span>
-  </div>
-
-  <div class="fact-box">
-    <strong>Факт дня</strong>
-    <p class="fact" id="fact">Нажми кнопку, чтобы узнать интересный факт.</p>
-    <button class="btn" id="factBtn">Показать факт</button>
-  </div>
-
 </main>
 
 <script>
-  // Короткий клик-эффект карточек
-  document.querySelectorAll('.card-link').forEach(card => {
-    card.addEventListener('click', () => card.classList.add('is-leaving'));
-  });
+  const gate = document.getElementById('gate');
+  const transition = document.getElementById('pageTransition');
 
-  // Кнопки фактов внутри карточек
-  document.querySelectorAll('.fact-btn').forEach(btn => {
-    let facts = [];
-    try { facts = JSON.parse(btn.dataset.facts); } catch (e) { facts = []; }
-    let index = 0;
-
-    btn.addEventListener('click', (e) => {
+  // Переход по карточкам
+  document.querySelectorAll('.card-past, .card-present, .card-future').forEach(card => {
+    card.addEventListener('click', (e) => {
       e.preventDefault();
-      e.stopPropagation();
+      const href = card.getAttribute('href');
 
-      const card = btn.closest('.card-link, .card');
-      let box = card.querySelector('.fact-popup');
-      if (!box) {
-        box = document.createElement('div');
-        box.className = 'fact-popup';
-        card.appendChild(box);
+      // past — свиток
+      if (card.classList.contains('card-past')) {
+        transition.classList.remove('is-hidden');
+        void transition.offsetWidth;
+        transition.classList.remove('is-open');
+        setTimeout(() => { window.location.href = href; }, 750);
+        return;
       }
-      box.textContent = facts[index];
-      box.style.animation = 'none';
-      box.offsetHeight;
-      box.style.animation = '';
-      index = (index + 1) % facts.length;
+
+      // future — двери
+      if (card.classList.contains('card-future')) {
+        gate.classList.remove('is-hidden');
+        void gate.offsetWidth;
+        gate.classList.add('is-closed');
+        setTimeout(() => { window.location.href = href; }, 850);
+        return;
+      }
+
+      // present — пока просто переход
+      window.location.href = href;
     });
   });
 
-  // Факт дня на главной
-  const facts = [
-    "В братских школах впервые применялась классно-урочная система, которую позже обобщил Ян Коменский.",
-    "Евфросиния Полоцкая основала школы при монастырях ещё в XII веке.",
-    "В конце XIX века грамотность населения в белорусских губерниях составляла около 10–30%.",
-    "Программа «Беларусь интеллектуальная» рассчитана на 2026–2030 годы.",
-    "Цель Национальной стратегии до 2040 года — построение «интеллектуальной экономики»."
-  ];
-  const factEl = document.getElementById('fact');
-  const btn = document.getElementById('factBtn');
-  btn.addEventListener('click', () => {
-    let next;
-    do { next = facts[Math.floor(Math.random() * facts.length)]; }
-    while (next === factEl.textContent && facts.length > 1);
-    factEl.textContent = next;
-  });
+  // Возврат с future — дверь открывается
+  if (sessionStorage.getItem('fromFuture') === '1') {
+    sessionStorage.removeItem('fromFuture');
+    gate.classList.remove('is-hidden');
+    gate.classList.add('is-closed');
+    void gate.offsetWidth;
+    setTimeout(() => {
+      gate.classList.remove('is-closed');
+      setTimeout(() => gate.classList.add('is-hidden'), 850);
+    }, 100);
+  }
+
+    // Возврат с past — свиток открывается
+  if (sessionStorage.getItem('fromPast') === '1') {
+    sessionStorage.removeItem('fromPast');
+
+    // 1. Сбрасываем в закрытое состояние (половины на месте)
+    transition.classList.remove('is-hidden', 'is-open');
+    void transition.offsetWidth;
+
+    // 2. Показываем свиток (закрытый)
+    transition.classList.remove('is-hidden');
+
+    // 3. Через кадр открываем (половины уезжают)
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        transition.classList.add('is-open');
+        // 4. Через 800 мс скрываем
+        setTimeout(() => transition.classList.add('is-hidden'), 800);
+      });
+    });
+  }
 </script>
 
 </body>

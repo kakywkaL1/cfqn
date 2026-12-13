@@ -44,6 +44,30 @@
     </div>
   </section>
 
+</script>
+  .slide-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .slide-transition.is-hidden { display: none; }
+  .slide-transition .half {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 50%;
+    background: linear-gradient(180deg, #e8f0e9, #c9d8cf);
+    transition: transform .7s cubic-bezier(.22,.61,.36,1);
+  }
+  .slide-transition .half.left  { left: 0;  transform: translateX(-100%); }
+  .slide-transition .half.right { right: 0; transform: translateX(100%); }
+  .slide-transition.is-open .half.left  { transform: translateX(-100%); }
+  .slide-transition.is-open .half.right { transform: translateX(100%); }
+  .slide-transition.is-closed .half.left  { transform: translateX(0); }
+  .slide-transition.is-closed .half.right { transform: translateX(0); }
+</script>
+
   <section>
     <h2>Ключевые вехи</h2>
     <div class="timeline">
